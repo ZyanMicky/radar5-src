@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaunchLedger — pre-token protocol radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>LaunchLedger</h1>
+      <p class="tag">Every protocol in the snapshot, accounted for once: ranked, live, or excluded with the reason named.</p>
+    </div>
+  </div>
+  <div class="integrity" id="integrity" aria-label="Snapshot accounting"></div>
+</header>
+
+<section class="strip" id="stats" aria-label="Headline numbers"></section>
+
+<main class="layout">
+  <section class="board-card" id="board">
+    <div class="controls">
+      <label class="search">Search
+        <input id="q" type="search" placeholder="name, slug, chain…" autocomplete="off">
+      </label>
+      <label>Category
+        <select id="cat"><option value="">All categories</option></select>
+      </label>
+      <label>Verdict
+        <select id="verdict">
+          <option value="">All verdicts</option>
+          <option>WORTH IT</option>
+          <option>MARGINAL</option>
+          <option>SKIP</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sort">
+          <option value="rank">Rank (implied value)</option>
+          <option value="ev">Farm EV</option>
+          <option value="odds">Token odds</option>
+          <option value="tvl">TVL</option>
+          <option value="growth">7-day growth</option>
+          <option value="multiple">Implied multiple</option>
+        </select>
+      </label>
+      <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th class="num">#</th><th>Protocol</th><th class="num">Implied value</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Token odds</th>
+          <th class="num">Rank range</th><th>Verdict</th><th class="num">Farm EV</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="foot">Rank is the model's claim: implied launch value if the protocol's record stayed as it is.
+    “Records no token” is DefiLlama's record, not proof none exists. Click any row for the full ledger entry.</p>
+  </section>
+
+  <aside class="side">
+    <section class="card" id="detail" aria-label="Protocol detail"></section>
+    <section class="card model" id="model" aria-label="Model and validation"></section>
+  </aside>
+</main>
+
+<section class="lower">
+  <div class="card" id="liveCard"></div>
+  <div class="card" id="excludedCard"></div>
+</section>
+
+<footer>
+  <p>Built from the sealed DefiLlama snapshot only — no hardcoded names, no network. Implied values are this
+  board's own claim, never a promise that a token launches. Farm verdicts use one stated wage-bar scenario;
+  change the wage and the verdicts move, which is the point of stating it.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
